@@ -30,8 +30,8 @@ authors:
 version: 0.1.0
 date-released: "2026-08-29"
 license: MIT
-repository-code: "https://github.com/a1443356159/looped-flow-matching"
-url: "https://yuanyiyan.com/projects/looped-flow-matching"
+repository-code: "https://github.com/vibe-hust/loopfm_code"
+url: "https://vibe-hust.github.io/loopfm_page/"
 identifiers:
   - type: doi
     value: "10.48550/arXiv.2608.29160"

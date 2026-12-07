@@ -23,8 +23,8 @@ dependencies = [
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2608.29160"
-Homepage = "https://yuanyiyan.com/projects/looped-flow-matching"
-Repository = "https://github.com/a1443356159/looped-flow-matching"
+Homepage = "https://vibe-hust.github.io/loopfm_page/"
+Repository = "https://github.com/vibe-hust/loopfm_code"
 
 [project.optional-dependencies]
 media = ["Pillow==10.2.0"]

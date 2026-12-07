@@ -7,7 +7,8 @@ Official implementation and data supplement for:
 > Teng Long, and Vincent Tao Hu<br>
 > [Paper](https://arxiv.org/abs/2608.29160) ·
 > [PDF](https://arxiv.org/pdf/2608.29160) ·
-> [Project page](https://yuanyiyan.com/projects/looped-flow-matching)
+> [Project page](https://vibe-hust.github.io/loopfm_page/) ·
+> [Code](https://github.com/vibe-hust/loopfm_code)
 
 This repository provides the inference-time implementation, exact paper
 presets, complete ordered benchmark prompt snapshots,
