@@ -31,7 +31,7 @@ version: 0.1.0
 date-released: "2026-08-29"
 license: MIT
 repository-code: "https://github.com/vibe-hust/loopfm_code"
-url: "https://vibe-hust.github.io/loopfm_page/"
+url: "https://hulab.page/loopfm_page/"
 preferred-citation:
   type: conference-paper
   title: "Training-Free Hidden-State Refinement for Flow-Matching Image Generators"

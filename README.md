@@ -13,7 +13,7 @@
 <sup>5</sup> University of Amsterdam<br>
 <sup>*</sup> Corresponding author · <sup>†</sup> Project leader
 
-[🌐 Project website](https://vibe-hust.github.io/loopfm_page/) · [📄 Paper (arXiv)](https://arxiv.org/abs/2608.29160) · [PDF](https://arxiv.org/pdf/2608.29160)
+[🌐 Project website](https://hulab.page/loopfm_page/) · [📄 Paper (arXiv)](https://arxiv.org/abs/2608.29160) · [PDF](https://arxiv.org/pdf/2608.29160)
 
 LoopFM repeats selected transformer layers inside a frozen flow-matching
 denoiser to improve image generation without retraining. This repository
@@ -24,7 +24,7 @@ prompts, aggregate results, and tools for generation and evaluation.
 
 ## 🧩 Method overview
 
-[![LoopFM method overview](https://vibe-hust.github.io/loopfm_page/images/looped-flow-matching/method_overview.png)](https://vibe-hust.github.io/loopfm_page/#method)
+[![LoopFM method overview](https://hulab.page/loopfm_page/images/looped-flow-matching/method_overview.png)](https://hulab.page/loopfm_page/#method)
 
 Choose a **Dense Token Loop** to repeat the selected layers across all tokens
 or a **Sparse Token Loop** to concentrate the repeated computation. Apply
@@ -116,7 +116,7 @@ The revised main tables average seeds 42, 43, and 44 for DiT2.4B and the
 615M RAEv2 proxy. DiT9.8B uses seed 42. The archived ablations retain their
 single-seed scores. Table 1, Table 2, and Figure 1 use matched generation-call
 latency. See [the data guide](data/README.md) for reporting details and the
-[project gallery](https://vibe-hust.github.io/loopfm_page/#qualitative) for
+[project gallery](https://hulab.page/loopfm_page/#qualitative) for
 prompt-matched examples. Model checkpoints and evaluators come from their
 upstream projects. See [environment setup](ENVIRONMENT.md) for their sources.
 
