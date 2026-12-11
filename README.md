@@ -124,17 +124,15 @@ upstream projects. See [environment setup](ENVIRONMENT.md) for their sources.
 
 ## 📚 Citation
 
-Cite the arXiv preprint when using the paper or implementation. GitHub also
+Cite the AAAI 2027 paper when using the paper or implementation. GitHub also
 provides citation metadata through [CITATION.cff](CITATION.cff).
 
 ```bibtex
-@misc{yan2026trainingfree,
+@inproceedings{yan2026trainingfree,
   title={Training-Free Hidden-State Refinement for Flow-Matching Image Generators},
   author={Yan, Yuanyi and Rao, Xinzhe and Shen, Canyu and Chen, Yang and Chen, Yunlu and Tang, Meng and Long, Teng and Hu, Vincent Tao},
-  year={2026},
-  eprint={2608.29160},
-  archivePrefix={arXiv},
-  primaryClass={cs.CV},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027},
   url={https://arxiv.org/abs/2608.29160}
 }
 ```

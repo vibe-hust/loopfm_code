@@ -32,12 +32,8 @@ date-released: "2026-08-29"
 license: MIT
 repository-code: "https://github.com/vibe-hust/loopfm_code"
 url: "https://vibe-hust.github.io/loopfm_page/"
-identifiers:
-  - type: doi
-    value: "10.48550/arXiv.2608.29160"
-    description: "arXiv-issued DOI"
 preferred-citation:
-  type: article
+  type: conference-paper
   title: "Training-Free Hidden-State Refinement for Flow-Matching Image Generators"
   authors:
     - family-names: Yan
@@ -56,7 +52,8 @@ preferred-citation:
       given-names: Teng
     - family-names: Hu
       given-names: Vincent Tao
-  journal: "arXiv preprint arXiv:2608.29160"
-  year: 2026
-  doi: "10.48550/arXiv.2608.29160"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  conference:
+    name: "41st AAAI Conference on Artificial Intelligence"
+  year: 2027
   url: "https://arxiv.org/abs/2608.29160"
