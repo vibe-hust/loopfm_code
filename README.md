@@ -1,39 +1,39 @@
-# Training-Free Hidden-State Refinement for Flow-Matching Image Generators
+# LoopFM
 
-Official implementation and data supplement for:
+**Training-Free Hidden-State Refinement for Flow-Matching Image Generators** · AAAI 2027
 
-> **Training-Free Hidden-State Refinement for Flow-Matching Image Generators**<br>
-> Yuanyi Yan, Xinzhe Rao, Canyu Shen, Yang Chen, Yunlu Chen, Meng Tang,
-> Teng Long, and Vincent Tao Hu<br>
-> [Paper](https://arxiv.org/abs/2608.29160) ·
-> [PDF](https://arxiv.org/pdf/2608.29160) ·
-> [Project page](https://vibe-hust.github.io/loopfm_page/) ·
-> [Code](https://github.com/vibe-hust/loopfm_code)
+<a id="authors"></a>
 
-This repository provides the inference-time implementation, exact paper
-presets, complete ordered benchmark prompt snapshots,
-generation/export/aggregation utilities, aggregate paper results, tests, and
-reproduction instructions. The method is organized as two independent choices:
+**👥 Authors** · [Yuanyi Yan](https://yuanyiyan.com/)<sup>1</sup> · Xinzhe Rao<sup>1</sup> · [Canyu Shen](https://github.com/shuiiiiyu)<sup>2</sup> · [Yang Chen](https://github.com/cheyan9)<sup>1</sup> · [Yunlu Chen](https://yunlu-chen.github.io/)<sup>3</sup> · [Meng Tang](https://mengtang.org/)<sup>4</sup> · [Teng Long](https://tenglon.github.io/)<sup>5 *</sup> · [Vincent Tao Hu](https://taohu.me/)<sup>1 †</sup>
 
-1. the base token loop is **Dense Token Loop** or **Sparse Token Loop**; and
-2. **Loop Guidance** is an optional prediction-space modifier on either base
-   loop.
+<sup>1</sup> Huazhong University of Science and Technology<br>
+<sup>2</sup> Tongji University<br>
+<sup>3</sup> King Abdullah University of Science and Technology<br>
+<sup>4</sup> University of California, Merced<br>
+<sup>5</sup> University of Amsterdam<br>
+<sup>*</sup> Corresponding author · <sup>†</sup> Project leader
+
+[🌐 Project website](https://vibe-hust.github.io/loopfm_page/) · [📄 Paper (arXiv)](https://arxiv.org/abs/2608.29160) · [PDF](https://arxiv.org/pdf/2608.29160)
+
+LoopFM repeats selected transformer layers inside a frozen flow-matching
+denoiser to improve image generation without retraining. This repository
+provides the official inference code, exact paper presets, ordered benchmark
+prompts, aggregate results, and tools for generation and evaluation.
+
+<a id="method-matrix"></a>
+
+## 🧩 Method overview
+
+[![LoopFM method overview](https://vibe-hust.github.io/loopfm_page/images/looped-flow-matching/method_overview.png)](https://vibe-hust.github.io/loopfm_page/#method)
+
+Choose a **Dense Token Loop** to repeat the selected layers across all tokens
+or a **Sparse Token Loop** to concentrate the repeated computation. Apply
+**Loop Guidance** to either loop to combine ordinary and looped predictions.
 
 The Scale-RAE and RAEv2 adapters implement the complete 2-by-2 composition.
 The PixArt-alpha and FLUX.2 transfer adapters implement the Dense Token Loop
 column, with or without Loop Guidance; Sparse Token Loop was not evaluated for
 those generators in the paper and is not claimed by their adapters.
-
-The release is deliberately minimal. It contains no private cluster paths, job
-metadata, credentials, pretrained weights, generated answers, generated image
-grids, evaluator caches, or logs. The accompanying media supplement contains
-selected prompt-matched visual comparisons.
-
-Original code is provided under the MIT license in `LICENSE`. Third-party
-prompt text and external model/evaluator components retain their upstream
-terms; see `THIRD_PARTY.md`.
-
-## Method matrix
 
 | Base token loop | Without Loop Guidance | With Loop Guidance |
 |---|---|---|
@@ -43,6 +43,36 @@ terms; see `THIRD_PARTY.md`.
 `without_loop` is the ordinary denoiser path.  Loop Guidance never changes the
 token-loop type: it combines an ordinary prediction with the prediction from
 the selected Dense or Sparse Token Loop.
+
+<a id="getting-started"></a>
+
+## 🚀 Getting started
+
+Use Python 3.10–3.12 for the CPU checks.
+
+```bash
+git clone https://github.com/vibe-hust/loopfm_code.git
+cd loopfm_code
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test,media]'
+python scripts/validate_release.py
+python -m unittest discover tests
+```
+
+The checks run on CPU without loading a model. Inspect the exact RAEv2 preset
+for Sparse Token Loop with Loop Guidance.
+
+```bash
+python scripts/resolve_config.py \
+  --config configs/raev2.json \
+  --token-loop sparse \
+  --loop-guidance
+```
+
+See [environment setup](ENVIRONMENT.md) for backend dependencies and the
+[reproduction guide](REPRODUCE.md) for prompt planning, batch generation,
+evaluator export, and score aggregation.
 
 ## Adjustable paper parameters
 
@@ -80,35 +110,22 @@ src/           Backend-neutral runtime and four backend adapters
 tests/         CPU-only runtime, composition, and release-integrity tests
 ```
 
-Start with [ENVIRONMENT.md](ENVIRONMENT.md), then follow
-[REPRODUCE.md](REPRODUCE.md). A lightweight check that loads no generator is:
-
-```bash
-python scripts/validate_release.py
-python -m unittest discover tests
-```
-
-Inspect an exact Sparse Token Loop + Loop Guidance preset:
-
-```bash
-python scripts/resolve_config.py \
-  --config configs/raev2.json \
-  --token-loop sparse \
-  --loop-guidance
-```
-
-See `python scripts/resolve_config.py --help` for all overrides. The end-to-end
-prompt-plan, batch-generation, evaluator-export, and score-aggregation commands
-are in `REPRODUCE.md`.
+## Reproducing the paper settings
 
 The revised main tables average seeds 42, 43, and 44 for DiT2.4B and the
 615M RAEv2 proxy. DiT9.8B uses seed 42. The archived ablations retain their
 single-seed scores. Table 1, Table 2, and Figure 1 use matched generation-call
-latency. See [the data guide](data/README.md) for all reporting details.
+latency. See [the data guide](data/README.md) for reporting details and the
+[project gallery](https://vibe-hust.github.io/loopfm_page/#qualitative) for
+prompt-matched examples. Model checkpoints and evaluators come from their
+upstream projects. See [environment setup](ENVIRONMENT.md) for their sources.
 
-## Citation
+<a id="citation"></a>
 
-If this work is useful in your research, please cite:
+## 📚 Citation
+
+Cite the arXiv preprint when using the paper or implementation. GitHub also
+provides citation metadata through [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @misc{yan2026trainingfree,
@@ -121,3 +138,8 @@ If this work is useful in your research, please cite:
   url={https://arxiv.org/abs/2608.29160}
 }
 ```
+
+## License
+
+Original code uses the [MIT license](LICENSE). See [third-party terms](THIRD_PARTY.md)
+for the benchmark prompts and external model and evaluator components.
